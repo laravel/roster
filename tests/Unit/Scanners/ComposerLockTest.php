@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Container\Container;
+use Laravel\Roster\Ecosystems\Ecosystem;
 use Laravel\Roster\Enums\PackageSource;
 use Laravel\Roster\Scanners\ComposerLock;
 
@@ -39,6 +40,44 @@ it('strips composer version prefixes', function (): void {
     $inertia = $packages->first(fn ($p): bool => $p->name() === 'inertiajs/inertia-laravel');
     expect($inertia)->not->toBeNull();
     expect($inertia->version())->toEqual('2.0.5');
+
+    cleanup($base);
+});
+
+it('preserves branch versions and resolves declared branch aliases', function (): void {
+    $base = tempBase();
+
+    file_put_contents($base.'composer.lock', json_encode([
+        'packages' => [
+            ['name' => 'laravel/wayfinder', 'version' => 'dev-next'],
+            ['name' => 'livewire/livewire', 'version' => 'dev-main', 'extra' => ['branch-alias' => ['dev-main' => '3.x-dev']]],
+            ['name' => 'pestphp/pest', 'version' => 'dev-next', 'extra' => ['branch-alias' => ['dev-main' => '4.x-dev']]],
+        ],
+        'packages-dev' => [],
+    ]));
+
+    $packages = (new ComposerLock($base))->scan();
+
+    $wayfinder = $packages->first(fn ($p): bool => $p->name() === 'laravel/wayfinder');
+    expect($wayfinder)->not->toBeNull();
+    expect($wayfinder->version())->toEqual('dev-next');
+    expect($wayfinder->major())->toBeNull();
+
+    $livewire = $packages->first(fn ($p): bool => $p->name() === 'livewire/livewire');
+    expect($livewire)->not->toBeNull();
+    expect($livewire->version())->toEqual('3.x-dev');
+    expect($livewire->major())->toBe(3);
+
+    $pest = $packages->first(fn ($p): bool => $p->name() === 'pestphp/pest');
+    expect($pest)->not->toBeNull();
+    expect($pest->version())->toEqual('dev-next');
+    expect($pest->major())->toBeNull();
+
+    $php = new Ecosystem($packages);
+    expect($php->uses('livewire/livewire', '^3.2'))->toBeTrue();
+    expect($php->uses('livewire/livewire', '^4.0'))->toBeFalse();
+    expect($php->uses('laravel/wayfinder', 'dev-next'))->toBeTrue();
+    expect($php->uses('laravel/wayfinder', '^1.0'))->toBeFalse();
 
     cleanup($base);
 });

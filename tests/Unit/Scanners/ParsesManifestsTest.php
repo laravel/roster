@@ -22,11 +22,14 @@ it('pins normalizeVersion behavior for common constraint shapes', function (): v
         ->and($subject::normalize('1.0.0-beta.1'))->toBe('1.0.0-beta.1')
         ->and($subject::normalize('14.3.0-canary.24'))->toBe('14.3.0')
         ->and($subject::normalize('1.0.0-nightly.1'))->toBe('1.0.0')
-        ->and($subject::normalize('2.0.x-dev'))->toBe('2.0')
+        ->and($subject::normalize('2.0.x-dev'))->toBe('2.0.x-dev')
+        ->and($subject::normalize('^2.0.x-dev'))->toBe('2.0')
         ->and($subject::normalize('1.0.0 - 2.0.0'))->toBe('1.0.0')
         ->and($subject::normalize('>=1.2.0 <2.0.0'))->toBe('1.2.0')
         ->and($subject::normalize('workspace:*'))->toBe('')
-        ->and($subject::normalize('*'))->toBe('');
+        ->and($subject::normalize('*'))->toBe('')
+        ->and($subject::normalize('dev-next'))->toBe('dev-next')
+        ->and($subject::normalize('dev-main'))->toBe('dev-main');
 });
 
 it('classifies a dependency listed in both sections as production', function (): void {
