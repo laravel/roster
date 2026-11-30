@@ -1,6 +1,30 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/roster/compare/v1.0.0...main)
+## [Unreleased](https://github.com/laravel/roster/compare/v1.0.1...1.x)
+
+## [v1.0.1](https://github.com/laravel/roster/compare/v1.0.0...v1.0.1) - 2026-11-30
+
+### What's Changed
+
+* Sync by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/67
+* chore(deps): bump actions/checkout from 7.0.0 to 7.0.1 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/69
+* Expose the project's minimum PHP version by [@drewmt](https://github.com/drewmt) in https://github.com/laravel/roster/pull/68
+* Add starter kit detection by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/71
+* Add Nub package manager support by [@hosmelq](https://github.com/hosmelq) in https://github.com/laravel/roster/pull/72
+* Remove security policy in favor of the org-wide default by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/73
+* chore(deps): bump shivammathur/setup-php from 2.37.2 to 2.40.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/74
+* Dependency floor bump by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/76
+* Preserve branch versions and resolve declared branch aliases by [@ademola-emmanuel](https://github.com/ademola-emmanuel) in https://github.com/laravel/roster/pull/70
+* Fix pnpm 12 lockfile parsing ("Multiple documents are not supported") by [@maks-oleksyuk](https://github.com/maks-oleksyuk) in https://github.com/laravel/roster/pull/75
+
+### New Contributors
+
+* [@drewmt](https://github.com/drewmt) made their first contribution in https://github.com/laravel/roster/pull/68
+* [@hosmelq](https://github.com/hosmelq) made their first contribution in https://github.com/laravel/roster/pull/72
+* [@ademola-emmanuel](https://github.com/ademola-emmanuel) made their first contribution in https://github.com/laravel/roster/pull/70
+* [@maks-oleksyuk](https://github.com/maks-oleksyuk) made their first contribution in https://github.com/laravel/roster/pull/75
+
+**Full Changelog**: https://github.com/laravel/roster/compare/v1.0.0...v1.0.1
 
 ## [v1.0.0](https://github.com/laravel/roster/compare/v0.5.1...v1.0.0) - 2026-07-18
 
