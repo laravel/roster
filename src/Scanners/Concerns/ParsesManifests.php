@@ -52,7 +52,7 @@ trait ParsesManifests
 
     protected static function normalizeVersion(string $version): string
     {
-        if (str_starts_with($version, 'dev-')) {
+        if (str_starts_with($version, 'dev-') || preg_match('/^\d+(?:\.\d+)*\.x-dev$/', $version) === 1) {
             return $version;
         }
 
