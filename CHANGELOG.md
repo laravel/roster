@@ -1,6 +1,10 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/roster/compare/v1.0.1...1.x)
+## [Unreleased](https://github.com/laravel/roster/compare/v1.1.0...1.x)
+
+## [v1.1.0](https://github.com/laravel/roster/compare/v1.0.1...v1.1.0) - 2026-11-30
+
+**Full Changelog**: https://github.com/laravel/roster/compare/v1.0.1...v1.1.0
 
 ## [v1.0.1](https://github.com/laravel/roster/compare/v1.0.0...v1.0.1) - 2026-11-30
 
