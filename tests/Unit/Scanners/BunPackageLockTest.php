@@ -107,33 +107,14 @@ it('strips structural trailing commas without corrupting string values', functio
     $decoded = $scanner->decodePublic(<<<'JSON'
     {
       "lockfileVersion": 1,
+      "cpu": [ "x64", "arm64", ],
       "note": "keep this ,} intact",
     }
     JSON);
 
     expect($decoded)->not->toBeNull()
+        ->and($decoded['cpu'])->toBe(['x64', 'arm64'])
         ->and($decoded['note'])->toBe('keep this ,} intact');
-});
-
-it('strips trailing commas inside single-line arrays', function (): void {
-    $base = tempBase();
-
-    file_put_contents($base.'bun.lock', <<<'JSON'
-    {
-      "lockfileVersion": 1,
-      "packages": {
-        "napi-windows-process-start-time": ["napi-windows-process-start-time@0.1.0", "", { "os": "win32", "cpu": [ "x64", "arm64", ] }, "sha512-a"],
-      },
-    }
-    JSON);
-
-    $package = (new BunPackageLock($base))->scan()
-        ->first(fn ($p): bool => $p->name() === 'napi-windows-process-start-time');
-
-    expect($package)->not->toBeNull()
-        ->and($package->version())->toEqual('0.1.0');
-
-    cleanup($base);
 });
 
 it('keeps npm-aliased top-level entries under their alias name', function (): void {
