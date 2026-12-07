@@ -105,7 +105,7 @@ class BunPackageLock extends JsPackageScanner
             return $json;
         }
 
-        $sanitized = preg_replace('/,[ \t]*(\r?\n\s*)([]}])/', '$1$2', $contents) ?? $contents;
+        $sanitized = preg_replace('/"(?:[^"\\\\]|\\\\.)*"(*SKIP)(*FAIL)|,(?=\s*[]}])/', '', $contents) ?? $contents;
 
         $json = json_decode($sanitized, true);
 
