@@ -107,11 +107,13 @@ it('strips structural trailing commas without corrupting string values', functio
     $decoded = $scanner->decodePublic(<<<'JSON'
     {
       "lockfileVersion": 1,
+      "cpu": [ "x64", "arm64", ],
       "note": "keep this ,} intact",
     }
     JSON);
 
     expect($decoded)->not->toBeNull()
+        ->and($decoded['cpu'])->toBe(['x64', 'arm64'])
         ->and($decoded['note'])->toBe('keep this ,} intact');
 });
 
