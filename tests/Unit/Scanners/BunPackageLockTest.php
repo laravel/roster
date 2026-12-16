@@ -117,6 +117,24 @@ it('strips structural trailing commas without corrupting string values', functio
         ->and($decoded['note'])->toBe('keep this ,} intact');
 });
 
+it('strips trailing commas when a string value is very long', function (): void {
+    $scanner = new class(sys_get_temp_dir().DIRECTORY_SEPARATOR) extends BunPackageLock
+    {
+        /** @return array<string, mixed>|null */
+        public function decodePublic(string $contents): ?array
+        {
+            return $this->decodeLockfile($contents);
+        }
+    };
+
+    $long = str_repeat('a', 10_000);
+
+    $decoded = $scanner->decodePublic('{"lockfileVersion": 1, "note": "'.$long.'",}');
+
+    expect($decoded)->not->toBeNull()
+        ->and($decoded['note'])->toBe($long);
+});
+
 it('keeps npm-aliased top-level entries under their alias name', function (): void {
     $base = tempBase();
 
