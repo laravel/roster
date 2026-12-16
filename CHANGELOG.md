@@ -1,6 +1,18 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/roster/compare/v1.1.0...1.x)
+## [Unreleased](https://github.com/laravel/roster/compare/v1.1.1...1.x)
+
+## [v1.1.1](https://github.com/laravel/roster/compare/v1.1.0...v1.1.1) - 2026-12-16
+
+### What's Changed
+
+* \[1.x\] Fix `bun.lock` parsing with same-line trailing commas by [@MizouziE](https://github.com/MizouziE) in https://github.com/laravel/roster/pull/78
+
+### New Contributors
+
+* [@MizouziE](https://github.com/MizouziE) made their first contribution in https://github.com/laravel/roster/pull/78
+
+**Full Changelog**: https://github.com/laravel/roster/compare/v1.1.0...v1.1.1
 
 ## [v1.1.0](https://github.com/laravel/roster/compare/v1.0.1...v1.1.0) - 2026-11-30
 
@@ -11,12 +23,12 @@
 ### What's Changed
 
 * Sync by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/67
-* chore(deps): bump actions/checkout from 7.0.0 to 7.0.1 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/69
+* chore(deps): bump actions/checkout from 7.0.0 to 7.0.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/roster/pull/69
 * Expose the project's minimum PHP version by [@drewmt](https://github.com/drewmt) in https://github.com/laravel/roster/pull/68
 * Add starter kit detection by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/71
 * Add Nub package manager support by [@hosmelq](https://github.com/hosmelq) in https://github.com/laravel/roster/pull/72
 * Remove security policy in favor of the org-wide default by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/73
-* chore(deps): bump shivammathur/setup-php from 2.37.2 to 2.40.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/74
+* chore(deps): bump shivammathur/setup-php from 2.37.2 to 2.40.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/roster/pull/74
 * Dependency floor bump by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/76
 * Preserve branch versions and resolve declared branch aliases by [@ademola-emmanuel](https://github.com/ademola-emmanuel) in https://github.com/laravel/roster/pull/70
 * Fix pnpm 12 lockfile parsing ("Multiple documents are not supported") by [@maks-oleksyuk](https://github.com/maks-oleksyuk) in https://github.com/laravel/roster/pull/75
@@ -38,12 +50,12 @@ Upgrade guide: https://github.com/laravel/roster/blob/main/UPGRADE.md
 
 * Makes imports consistent by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/roster/pull/45
 * Pin GitHub Actions to commit SHAs and add Dependabot config by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/roster/pull/47
-* chore(deps): bump shivammathur/setup-php from 2.37.0 to 2.37.1 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/51
+* chore(deps): bump shivammathur/setup-php from 2.37.0 to 2.37.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/roster/pull/51
 * Add Dependabot cooldown of 5 days by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/roster/pull/52
 * Enable Dependabot auto-merge by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/roster/pull/53
-* chore(deps): bump actions/checkout from 6.0.2 to 6.0.3 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/54
-* chore(deps): bump shivammathur/setup-php from 2.37.1 to 2.37.2 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/56
-* chore(deps): bump actions/checkout from 6.0.3 to 7.0.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/roster/pull/57
+* chore(deps): bump actions/checkout from 6.0.2 to 6.0.3 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/roster/pull/54
+* chore(deps): bump shivammathur/setup-php from 2.37.1 to 2.37.2 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/roster/pull/56
+* chore(deps): bump actions/checkout from 6.0.3 to 7.0.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/roster/pull/57
 * Redesign detection API around ecosystems and detectors by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/48
 * Sync 1.x into main by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/roster/pull/66
 
@@ -51,7 +63,7 @@ Upgrade guide: https://github.com/laravel/roster/blob/main/UPGRADE.md
 
 * [@nunomaduro](https://github.com/nunomaduro) made their first contribution in https://github.com/laravel/roster/pull/45
 * [@joetannenbaum](https://github.com/joetannenbaum) made their first contribution in https://github.com/laravel/roster/pull/47
-* [@dependabot](https://github.com/dependabot)[bot] made their first contribution in https://github.com/laravel/roster/pull/51
+* [@dependabot](https://github.com/dependabot)\[bot\] made their first contribution in https://github.com/laravel/roster/pull/51
 
 **Full Changelog**: https://github.com/laravel/roster/compare/v0.5.1...v1.0.0
 
