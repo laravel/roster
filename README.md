@@ -7,7 +7,7 @@
 <a href="https://packagist.org/packages/laravel/roster"><img src="https://img.shields.io/packagist/l/laravel/roster" alt="License"></a>
 </p>
 
-- [Introduction](#introduction)
+- [Introduion](#introduction)
 - [Installation](#installation)
 - [Basic Usage](#basic-usage)
 - [Detecting Packages](#detecting-packages)
